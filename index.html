@@ -1517,12 +1517,12 @@ if(jumpBtn){
 }
 const actionBtn=$('touchAction');
 if(actionBtn){
- actionBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(state.playing&&!state.paused)interact()});
+ actionBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(state.playing&&!state.paused)interact()});
  actionBtn.addEventListener('contextmenu',e=>e.preventDefault());
 }
 const pauseTouch=$('touchPause');
 if(pauseTouch){
- pauseTouch.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(state.playing&&!state.paused)pauseGame()});
+ pauseTouch.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(state.playing&&!state.paused)pauseGame()});
  pauseTouch.addEventListener('contextmenu',e=>e.preventDefault());
 }
 const rotateContinueBtn=$('rotateContinueBtn');

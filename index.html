@@ -459,7 +459,7 @@ function drawEpiCoins(){if(pipeMicro.active)return;const t=performance.now()/100
 
 
 const $=id=>document.getElementById(id), overlays=[...document.querySelectorAll('.overlay')];
-const IS_TOUCH_UI=(()=>{try{return new URLSearchParams(location.search).has('touch')||(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||navigator.maxTouchPoints>0}catch(e){return false}})();
+const IS_TOUCH_UI=(()=>{try{const force=new URLSearchParams(location.search).has('touch');const coarse=window.matchMedia&&matchMedia('(pointer:coarse)').matches;return force||coarse||(navigator.maxTouchPoints>0&&innerWidth<=900)}catch(e){return false}})();
 if(IS_TOUCH_UI)document.body.classList.add('touch-device');
 const questions=[
 ['Celular na rota','Você recebe uma ligação enquanto caminha na área operacional. Qual é a conduta segura?',['Parar em local seguro antes de usar o celular','Encostar próximo à carga para atender rapidamente','Reduzir a velocidade e usar o telefone','Solicitar que outro colaborador atenda a ligação'],0,'Pare em local seguro antes de utilizar o celular.'],

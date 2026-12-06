@@ -235,6 +235,7 @@ body.touch-device.game-active .touch-controls{display:flex}
 body.touch-device.game-active .touch-pause{display:flex}
 .rotate-hint{display:none;position:absolute;left:50%;bottom:calc(clamp(52px,14vw,68px) + 22px);transform:translateX(-50%);z-index:29;padding:5px 8px;background:rgba(7,17,31,.82);border:2px solid #62d8ff;color:#bde0fe;font:6px/1.5 'Press Start 2P',monospace;white-space:nowrap;pointer-events:none}
 body.touch-device.game-active .rotate-hint{display:block}
+body.touch-device.portrait-override .rotate-hint{display:none}
 @media (orientation:landscape){body.touch-device .rotate-hint{display:none!important}}
 body.touch-device{height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
 body.touch-device .shell{height:100vh;height:100dvh;max-width:none;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
@@ -685,7 +686,7 @@ function updateOrientationGate(){
  const gate=$('rotateGate');if(!gate)return;
  const portrait=innerHeight>innerWidth;
  const should=portrait&&!portraitOverride&&state.playing&&!state.paused;
- if(should&&!orientationPaused){orientationPaused=true;state.paused=true;AudioEngine.stopMusic();gate.classList.add('open');updateGameActive()}
+ if(should&&!orientationPaused){orientationPaused=true;state.paused=true;keys={};AudioEngine.stopMusic();gate.classList.add('open');updateGameActive()}
  else if(orientationPaused&&(!portrait||!state.playing||portraitOverride)){orientationPaused=false;gate.classList.remove('open');if(state.playing){state.paused=false;last=performance.now();AudioEngine.startMusic(state.level)}updateGameActive()}
 }
 function show(id){overlays.forEach(el=>el.classList.remove('open'));const target=$(id);if(target)target.classList.add('open');updateGameActive();updateOrientationGate()}
@@ -1524,7 +1525,7 @@ if(pauseTouch){
  pauseTouch.addEventListener('contextmenu',e=>e.preventDefault());
 }
 const rotateContinueBtn=$('rotateContinueBtn');
-if(rotateContinueBtn)rotateContinueBtn.onclick=()=>{portraitOverride=true;updateOrientationGate();last=performance.now()};
+if(rotateContinueBtn)rotateContinueBtn.onclick=()=>{portraitOverride=true;document.body.classList.add('portrait-override');updateOrientationGate();last=performance.now()};
 if(IS_TOUCH_UI){
  const swap=el=>{if(el&&el.innerHTML.indexOf('[E]')>=0)el.innerHTML=el.innerHTML.replace(/\[E\]/g,'[ANALISAR]')};
  [$('prompt'),$('microObjective')].forEach(el=>{if(!el)return;swap(el);new MutationObserver(()=>swap(el)).observe(el,{childList:true,subtree:true,characterData:true})});

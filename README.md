@@ -1,6 +1,6 @@
 # SUPER DDS WORLD
 
-Jogo de treinamento de segurança (DDS) em pixel art, com seis fases, EPIs colecionáveis, cartões, áreas secretas e desafios de múltipla escolha.
+Jogo de treinamento de segurança (DDS) em pixel art, com seis fases, EPIs colecionáveis, cartões, áreas secretas, desafios de múltipla escolha e música chiptune original.
 
 **Jogue online:** https://diegocorramos-collab.github.io/SUPER-DDS-WORLD/
 
@@ -16,15 +16,17 @@ Jogo de treinamento de segurança (DDS) em pixel art, com seis fases, EPIs colec
 ### Celular / tablet
 
 - Botões na tela: **←**, **→**, **AÇÃO** e **PULAR**
+- Em paisagem, **← / →** ficam lado a lado no canto inferior esquerdo e menores, para não cobrir o personagem.
 - Botão **II** no canto superior direito: pausar
 - O jogo foi desenhado para **tela horizontal**. Em retrato, aparece o aviso para girar o aparelho; há também a opção **JOGAR EM RETRATO**.
 - Em navegadores compatíveis, **JOGAR EM TELA CHEIA** também tenta travar a orientação em paisagem.
 
 ## Estrutura
 
-- `index.html` — versão web do jogo, com imagens em arquivos separados.
-- `assets/` — mapas, cenários, sprite do jogador, ícones de EPI e efeitos.
-- `dist/` — versão final em arquivo único (imagens e fonte embutidas), gerada localmente para SharePoint.
+- `index.html` — **versão final autossuficiente**, com imagens, EPIs, sprite, mapa e fonte embutidos. É a versão publicada no GitHub Pages.
+- `source.html` — código-fonte de desenvolvimento, com imagens em arquivos separados.
+- `assets/` — mapas, cenários, sprite do jogador e ícones de EPI usados pelo `source.html`.
+- `dist/` — saída do build local (mesmo conteúdo do `index.html` final).
 - `pacote-sharepoint/` — pacote de entrega do SharePoint, mantido separadamente e **fora deste repositório**.
 
 ## Progresso e ranking
@@ -35,12 +37,18 @@ O ranking é **local**, salvo no navegador do jogador (`localStorage`). Não há
 
 ## Publicação no GitHub Pages
 
-1. Envie `index.html`, `assets/` e este `README.md` para a branch `main`.
+1. Envie `index.html`, `source.html`, `assets/` e este `README.md` para a branch `main`.
 2. Em **Settings > Pages**, selecione **Deploy from a branch**, branch `main`, pasta `/ (root)`.
-3. Abra a URL publicada. O jogo funciona como site estático, sem build.
+3. Abra a URL publicada. O jogo funciona como site estático, sem build no servidor.
 
 ## Desenvolvimento
 
-Não há etapa de build para a versão web: basta abrir `index.html` no navegador ou servir a pasta como site estático.
+Edite `source.html`. Para gerar novamente o arquivo final:
 
-A versão de arquivo único para SharePoint (`dist/SUPER-DDS-WORLD.html`) é gerada separadamente no projeto local, fora deste repositório. A pasta `pacote-sharepoint/` também não faz parte deste repositório.
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/build.ps1
+```
+
+O script lê `source.html`, embute os assets e grava `dist/SUPER-DDS-WORLD.html`. Copie o resultado para `index.html` ao publicar.
+
+A versão de arquivo único para SharePoint (`dist/SUPER-DDS-WORLD.html`) também é gerada por esse build. A pasta `pacote-sharepoint/` não faz parte deste repositório.

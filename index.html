@@ -196,7 +196,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;bac
 #gameFinal .eval-note{font-size:6px;color:#8bbfd6;margin:0 0 10px}
 /* P0: layout cabe no viewport/iframe do SharePoint */
 .shell{height:100vh;height:100dvh;display:flex;flex-direction:column}
-.game-wrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;margin:12px 0 0}
+.game-wrap{flex:1 1 auto;min-height:140px;display:flex;align-items:center;justify-content:center;margin:12px 0 0}
 .controls{flex:0 0 auto}
 #game{width:auto;height:auto;max-width:100%;max-height:100%}
 /* P0: CTA de avaliacao com fallback de copia (sandbox bloqueia popup) */
@@ -226,6 +226,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;bac
 /* MOBILE: controles de toque e layout de tela cheia */
 .touch-controls{display:none;position:absolute;left:0;right:0;bottom:0;z-index:30;align-items:flex-end;justify-content:space-between;gap:10px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));pointer-events:none}
 body.touch-device.game-active .touch-controls{display:flex}
+@media (orientation:landscape){body.touch-device .touch-controls{align-items:center}body.touch-device .touch-group:first-child{flex-direction:column}body.touch-device .touch-group:last-child{align-self:flex-end}}
 .touch-group{display:flex;align-items:flex-end;gap:10px;pointer-events:none}
 .touch-btn{pointer-events:auto;display:flex;align-items:center;justify-content:center;width:clamp(58px,16vw,78px);height:clamp(58px,16vw,78px);padding:0;border:4px solid #fff;border-right-color:#6f89a3;border-bottom-color:#6f89a3;background:rgba(16,35,63,.86);color:#fff4cf;font:9px/1.2 'Press Start 2P',monospace;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.55);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
 .touch-btn:active,.touch-btn.pressed{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.55);background:#ffd23f;color:#17202a;filter:brightness(1.1)}
@@ -245,7 +246,7 @@ body.touch-device .brand{display:none}
 body.touch-device .hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 6px;width:100%;font-size:6px;line-height:1.35}
 body.touch-device .hud span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.touch-device .hud b{font-size:7px}
-body.touch-device .game-wrap{flex:1 1 auto;min-height:0;margin:0;border:0;box-shadow:none;background:#000;overflow:hidden}
+body.touch-device .game-wrap{flex:1 1 auto;min-height:140px;margin:0;border:0;box-shadow:none;background:#000;overflow:hidden}
 body.touch-device .game-wrap canvas{max-width:100%;max-height:100%}
 body.touch-device .controls{display:none}
 body.touch-device .stage-banner{top:6px;min-width:0;max-width:calc(100% - 120px);padding:5px 7px;font-size:6px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -748,9 +749,9 @@ function startLevel(){
  gameStats.attempts++;const activeProfile=getProfile();if(activeProfile){activeProfile.attempts++;activeProfile.lastPlayed=new Date().toISOString();saveProfiles()}runStart=performance.now();savePerformance();
  cancelAnimationFrame(raf);runToken++;finishGuard=false;respawning=false;keys={};pipeMicro.active=false;pipeMicro.type='pipe';pipeMicro.returnPoint=null;pipeMicro.parentCollectibles=null;pipeMicro.rareCollected=false;pipeMicro.valveClosed=false;pipeMicro.nearValve=false;pipeMicro.steamHitLock=0;pipeMicro.rewardPending=false;pipeMicro.introTimer=0;pipeMicro.exitNoticeLock=0;pipeMicro.storageBox=null;pipeMicro.nearStorageBox=false;pipeMicro.boxEngaged=false;pipeMicro.boxPlaced=false;pipeMicro.boxNearAligned=false;pipeMicro.routeHighlightTimer=0;pipeMicro.alignmentFlash=0;pipeMicro.movementIsolated=false;pipeMicro.movementSignaled=false;pipeMicro.movementCargo=null;pipeMicro.nearIsolation=false;pipeMicro.nearSignal=false;pipeMicro.nearMovementCargo=false;pipeMicro.movementCargoEngaged=false;pipeMicro.movementCargoPlaced=false;pipeMicro.movementNoticeLock=0;pipeMicro.movementNearAligned=false;pipeMicro.movementRouteTimer=0;pipeMicro.movementSuccessTimer=0;state.done=new Set();state.levelCards=new Set();state.levelSecrets=new Set();state.lives=3;state.playing=true;state.paused=false;state.checkpoint=false;state.errors=0;state.deaths=0;
  const spawn=findSafeSpawn();player={x:spawn.x,y:spawn.y,w:28,h:42,vx:0,vy:0,onGround:true,face:1,walk:0,invuln:1,jumpLock:false,jumpHeld:false,coyote:0,jumpBuffer:0};
- cameraX=0;near=null;nearSecret=null;last=performance.now();acc=0;currentSector=-1;sectorFlash=0;resetEnemies();resetExploration();resetEpiCoins();epiParticles=[];showNone();updateHud();draw();AudioEngine.startMusic(state.level);raf=requestAnimationFrame(t=>loop(t,runToken));
+ cameraX=0;near=null;nearSecret=null;last=performance.now();acc=0;currentSector=-1;sectorFlash=0;resetEnemies();resetExploration();resetEpiCoins();epiParticles=[];showNone();fitGame();updateHud();draw();AudioEngine.startMusic(state.level);raf=requestAnimationFrame(t=>loop(t,runToken));setTimeout(fitGame,120);setTimeout(fitGame,600);
 }
-function showNone(){overlays.forEach(el=>el.classList.remove('open'));updateGameActive();updateOrientationGate()}
+function showNone(){overlays.forEach(el=>el.classList.remove('open'));updateGameActive();updateOrientationGate();requestAnimationFrame(fitGame)}
 function platforms(){const pipe=[[0,470,2200,70],[180,405,120,22],[360,337,105,22],[520,390,95,22],[690,322,105,22],[850,380,90,22],[1020,312,100,22],[1190,370,95,22],[1360,302,105,22],[1580,380,130,22]],storage=[[0,470,2200,70],[170,410,140,22],[390,350,135,22],[610,405,150,22],[875,305,135,22],[1080,395,145,22],[1320,315,150,22],[1570,385,140,22],[1810,325,150,22],[2010,405,120,22]],movement=[[0,470,2200,70],[175,410,135,22],[390,350,130,22],[610,405,145,22],[840,330,145,22],[1080,390,145,22],[1305,315,145,22],[1540,380,145,22],[1770,320,150,22],[1995,405,125,22]];const source=pipeMicro.active?(pipeMicro.type==='storage'?storage:pipeMicro.type==='movement'?movement:pipe):layouts[state.level];return source.map(a=>({x:a[0],y:a[1],w:a[2],h:a[3]}))}
 function findSafeSpawn(){const ground=platforms()[0];return{x:70,y:ground.y-42}}
 function terminals(){
@@ -1487,7 +1488,10 @@ $('confirmYes').onclick=()=>finishConfirm(true);
 $('confirmNo').onclick=()=>finishConfirm(false);
 function fitGame(){
  const cv=$('game'),wrap=cv&&cv.parentElement;if(!cv||!wrap)return;
- const w=wrap.clientWidth,h=wrap.clientHeight;if(w<80||h<45)return;
+ let w=wrap.clientWidth,h=wrap.clientHeight;
+ if(w<80)w=Math.max(80,document.documentElement.clientWidth||window.innerWidth||0);
+ if(h<45)h=Math.max(45,Math.round((window.innerHeight||document.documentElement.clientHeight||0)*.7));
+ if(w<80||h<45)return;
  const scale=Math.min(w/960,h/540);
  cv.style.width=Math.floor(960*scale)+'px';
  cv.style.height=Math.floor(540*scale)+'px';
@@ -1566,6 +1570,6 @@ if(IS_TOUCH_UI){
 }
 window.addEventListener('keydown',e=>{const tag=(e.target&&e.target.tagName)||'';if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;keys[e.key.toLowerCase()]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key.toLowerCase()==='e')interact();if(e.key==='Escape'){if(state.paused&&$('pause').classList.contains('open')){$('resumeBtn').click()}else pauseGame()}});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>{keys={};if(state.playing&&!state.paused)pauseGame()});document.addEventListener('visibilitychange',()=>{keys={};last=performance.now()});
 $('resetEpiBtn').onclick=()=>{askConfirm('ZERAR EPIs','Zerar somente o progresso dos EPIs deste jogador?',()=>{storeDel(epiStorageKey());resetEpiCoins();updateHud();flashMessage('EPIs REINICIADOS')})};$('secretContinueBtn').onclick=()=>{state.paused=false;showNone();last=performance.now();AudioEngine.startMusic(state.level)};$('rareRewardBtn').onclick=closeRareReward;$('confirmPlayerBtn').onclick=enterPlayer;$('playerNameInput').onkeydown=e=>{if(e.key==='Enter')enterPlayer()};$('changePlayerBtn').onclick=()=>{$('playerNameInput').value=currentPlayer;$('playerNameError').textContent='';show('playerGate')};$('profileBtn').onclick=()=>{buildProfile();show('profile')};$('closeProfile').onclick=()=>show('menu');$('finalRankingBtn').onclick=()=>{buildRanking();show('ranking')};$('finalProfileBtn').onclick=()=>{buildProfile();show('profile')};$('finalReplayBtn').onclick=()=>selectLevel(0);$('finalMenuBtn').onclick=()=>{buildMenu();show('menu')};$('achievementsBtn').onclick=()=>{buildAchievements();show('achievements')};$('closeAchievements').onclick=()=>show('menu');$('statsBtn').onclick=()=>{buildStats();show('stats')};$('closeStats').onclick=()=>show('menu');$('rankingBtn').onclick=()=>{buildRanking();show('ranking')};$('closeRanking').onclick=()=>show('menu');$('clearRecords').onclick=()=>{askConfirm('LIMPAR RECORDES','Apagar ranking e estatísticas locais?',()=>{bestRecords={};localLeaderboard=[];saveProfiles();gameStats={attempts:0,finishes:0,totalScore:0,totalCoins:0,totalCorrect:0,totalWrong:0,totalDeaths:0,totalTime:0};savePerformance();buildRanking();show('ranking')},()=>show('ranking'))};$('continueBtn').onclick=()=>selectLevel(Math.max(0,Math.min(5,state.unlocked-1)));$('startBtn').onclick=startLevel;$('pauseBtn').onclick=pauseGame;$('soundBtn').onclick=()=>AudioEngine.toggle();$('soundBtn').textContent='SOM: '+(AudioEngine.enabled?'LIGADO':'DESLIGADO');$('resumeBtn').onclick=()=>{state.paused=false;showNone();last=performance.now();AudioEngine.startMusic(state.level)};$('menuBtn').onclick=()=>{state.playing=false;AudioEngine.stopMusic();cancelAnimationFrame(raf);buildMenu();show('menu')};
-window.addEventListener('resize',()=>{if($('menu').classList.contains('open'))buildMenu();requestAnimationFrame(fitGame);updateOrientationGate()});window.addEventListener('orientationchange',()=>{setTimeout(fitGame,150);setTimeout(fitGame,450);setTimeout(updateOrientationGate,150);setTimeout(updateOrientationGate,450)});if(window.visualViewport)visualViewport.addEventListener('resize',()=>requestAnimationFrame(fitGame));setupEvaluation();buildMenu();updateHud();draw();fitGame();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>requestAnimationFrame(fitGame));window.addEventListener('load',()=>requestAnimationFrame(fitGame));show('startGate');
+window.addEventListener('resize',()=>{if($('menu').classList.contains('open'))buildMenu();requestAnimationFrame(fitGame);updateOrientationGate()});window.addEventListener('orientationchange',()=>{setTimeout(fitGame,150);setTimeout(fitGame,450);setTimeout(updateOrientationGate,150);setTimeout(updateOrientationGate,450)});if(window.visualViewport)visualViewport.addEventListener('resize',()=>requestAnimationFrame(fitGame));if(window.ResizeObserver){const gw=document.querySelector('.game-wrap');if(gw)new ResizeObserver(()=>requestAnimationFrame(fitGame)).observe(gw)}document.addEventListener('fullscreenchange',()=>{setTimeout(fitGame,60);setTimeout(fitGame,350);requestAnimationFrame(()=>{try{draw()}catch(e){}})});setupEvaluation();buildMenu();updateHud();draw();fitGame();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>requestAnimationFrame(fitGame));window.addEventListener('load',()=>requestAnimationFrame(fitGame));show('startGate');
 </script>
 </body></html>

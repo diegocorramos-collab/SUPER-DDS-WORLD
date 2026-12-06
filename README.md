@@ -1,50 +1,46 @@
-# SUPER DDS WORLD v1.1 - Ranking Global
+# SUPER DDS WORLD
 
-Pacote para GitHub Pages com ranking global baseado em `ranking.json`, GitHub Issues e GitHub Actions.
+Jogo de treinamento de segurança (DDS) em pixel art, com seis fases, EPIs colecionáveis, cartões, áreas secretas e desafios de múltipla escolha.
 
-## Como funciona
+**Jogue online:** https://diegocorramos-collab.github.io/SUPER-DDS-WORLD/
 
-1. O jogo lê `ranking.json` no mesmo site.
-2. Ao clicar em **ENVIAR MEU RESULTADO**, o jogo abre uma nova Issue já preenchida.
-3. O jogador precisa estar autenticado no GitHub e clicar em **Submit new issue**.
-4. O workflow valida os campos, mantém o melhor resultado por nome e atualiza `ranking.json`.
-5. A Issue recebe um retorno automático e é fechada.
+## Controles
 
-## Configuração obrigatória no index.html
+### Desktop
 
-Localize `GLOBAL_RANKING_CONFIG` e altere:
+- `A` / `D` ou setas: andar
+- `W`, `↑` ou espaço: pular
+- `E`: inspecionar / interagir
+- `ESC`: pausar
 
-```javascript
-const GLOBAL_RANKING_CONFIG={
- owner:'SEU-USUARIO',
- repo:'SUPER-DDS-WORLD',
- branch:'main',
- rankingFile:'ranking.json',
- enabled:true
-};
-```
+### Celular / tablet
 
-Substitua `SEU-USUARIO` pelo usuário ou organização do GitHub. Se o repositório tiver outro nome, altere `repo`.
+- Botões na tela: **←**, **→**, **AÇÃO** e **PULAR**
+- Botão **II** no canto superior direito: pausar
+- O jogo foi desenhado para **tela horizontal**. Em retrato, aparece o aviso para girar o aparelho; há também a opção **JOGAR EM RETRATO**.
+- Em navegadores compatíveis, **JOGAR EM TELA CHEIA** também tenta travar a orientação em paisagem.
 
-## Publicação
+## Estrutura
 
-1. Crie um repositório público.
-2. Envie todo o conteúdo deste pacote para a branch `main`.
-3. Em **Settings > Actions > General > Workflow permissions**, permita leitura e gravação.
-4. Em **Settings > Pages**, publique a branch `main` pela pasta raiz.
-5. Abra o jogo pela URL do GitHub Pages.
+- `index.html` — versão web do jogo, com imagens em arquivos separados.
+- `assets/` — mapas, cenários, sprite do jogador, ícones de EPI e efeitos.
+- `dist/` — versão final em arquivo único (imagens e fonte embutidas), gerada localmente para SharePoint.
+- `pacote-sharepoint/` — pacote de entrega do SharePoint, mantido separadamente e **fora deste repositório**.
 
-## Segurança e limitações
+## Progresso e ranking
 
-- Nenhum token é colocado no HTML.
-- O usuário precisa de uma conta GitHub para registrar uma pontuação.
-- Como o jogo roda no navegador, os valores ainda podem ser manipulados por um usuário técnico. Os limites do workflow reduzem dados inválidos, mas não provam que a partida foi legítima.
-- O ranking mantém até 100 registros e exibe os 100 primeiros; a interface destaca os três primeiros e o jogador atual.
-- Em caso de empate em pontuação, vence o menor tempo; depois, o maior número de moedas.
+O progresso de campanha (fases liberadas, cartões, segredos, conquistas e EPIs) é **por jogador**. O ranking local e as estatísticas gerais são do dispositivo.
 
-## Arquivos
+O ranking é **local**, salvo no navegador do jogador (`localStorage`). Não há integração com API, servidor ou ranking global.
 
-- `index.html`: jogo com leitura e envio do ranking.
-- `ranking.json`: base pública do ranking.
-- `scripts/process_score.py`: validação, deduplicação e ordenação.
-- `.github/workflows/ranking.yml`: automação.
+## Publicação no GitHub Pages
+
+1. Envie `index.html`, `assets/` e este `README.md` para a branch `main`.
+2. Em **Settings > Pages**, selecione **Deploy from a branch**, branch `main`, pasta `/ (root)`.
+3. Abra a URL publicada. O jogo funciona como site estático, sem build.
+
+## Desenvolvimento
+
+Não há etapa de build para a versão web: basta abrir `index.html` no navegador ou servir a pasta como site estático.
+
+A versão de arquivo único para SharePoint (`dist/SUPER-DDS-WORLD.html`) é gerada separadamente no projeto local, fora deste repositório. A pasta `pacote-sharepoint/` também não faz parte deste repositório.

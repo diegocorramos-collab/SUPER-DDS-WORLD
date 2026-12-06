@@ -1,0 +1,10 @@
+# Pastas locais de entrega e desenvolvimento (não fazem parte do site)
+pacote-sharepoint/
+dist/
+dist_assets/
+preview/
+_backup/
+divulgacao/
+tools/
+mobile-test.html
+*.zip

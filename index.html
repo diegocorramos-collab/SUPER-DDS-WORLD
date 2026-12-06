@@ -226,15 +226,15 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;bac
 /* MOBILE: controles de toque e layout de tela cheia */
 .touch-controls{display:none;position:absolute;left:0;right:0;bottom:0;z-index:30;align-items:flex-end;justify-content:space-between;gap:10px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));pointer-events:none}
 body.touch-device.game-active .touch-controls{display:flex}
-.touch-group{display:flex;align-items:flex-end;gap:8px;pointer-events:none}
-.touch-btn{pointer-events:auto;display:flex;align-items:center;justify-content:center;width:clamp(52px,14vw,68px);height:clamp(52px,14vw,68px);padding:0;border:4px solid #fff;border-right-color:#6f89a3;border-bottom-color:#6f89a3;background:rgba(16,35,63,.86);color:#fff4cf;font:9px/1.2 'Press Start 2P',monospace;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.55);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.touch-group{display:flex;align-items:flex-end;gap:10px;pointer-events:none}
+.touch-btn{pointer-events:auto;display:flex;align-items:center;justify-content:center;width:clamp(58px,16vw,78px);height:clamp(58px,16vw,78px);padding:0;border:4px solid #fff;border-right-color:#6f89a3;border-bottom-color:#6f89a3;background:rgba(16,35,63,.86);color:#fff4cf;font:9px/1.2 'Press Start 2P',monospace;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.55);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
 .touch-btn:active,.touch-btn.pressed{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.55);background:#ffd23f;color:#17202a;filter:brightness(1.1)}
-.touch-btn.move{font-size:18px}
-.touch-btn.action{background:rgba(31,111,235,.9);font-size:8px}
-.touch-btn.jump{background:rgba(57,181,74,.92);font-size:8px}
-.touch-pause{display:none;position:absolute;top:8px;right:8px;z-index:31;width:46px;height:46px;font-size:11px;background:rgba(16,35,63,.86)}
+.touch-btn.move{font-size:20px}
+.touch-btn.action{background:rgba(31,111,235,.9);font-size:9px}
+.touch-btn.jump{background:rgba(57,181,74,.92);font-size:9px}
+.touch-pause{display:none;position:absolute;top:8px;right:8px;z-index:31;width:52px;height:52px;font-size:12px;background:rgba(16,35,63,.86)}
 body.touch-device.game-active .touch-pause{display:flex}
-.rotate-hint{display:none;position:absolute;left:50%;bottom:calc(clamp(52px,14vw,68px) + 22px);transform:translateX(-50%);z-index:29;padding:5px 8px;background:rgba(7,17,31,.82);border:2px solid #62d8ff;color:#bde0fe;font:6px/1.5 'Press Start 2P',monospace;white-space:nowrap;pointer-events:none}
+.rotate-hint{display:none;position:absolute;left:50%;bottom:calc(clamp(58px,16vw,78px) + 22px);transform:translateX(-50%);z-index:29;padding:5px 8px;background:rgba(7,17,31,.82);border:2px solid #62d8ff;color:#bde0fe;font:6px/1.5 'Press Start 2P',monospace;white-space:nowrap;pointer-events:none}
 body.touch-device.game-active .rotate-hint{display:block}
 body.touch-device.portrait-override .rotate-hint{display:none}
 @media (orientation:landscape){body.touch-device .rotate-hint{display:none!important}}
@@ -250,7 +250,7 @@ body.touch-device .game-wrap canvas{max-width:100%;max-height:100%}
 body.touch-device .controls{display:none}
 body.touch-device .stage-banner{top:6px;min-width:0;max-width:calc(100% - 120px);padding:5px 7px;font-size:6px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.touch-device .status-tip{display:none}
-body.touch-device .prompt{bottom:calc(clamp(52px,14vw,68px) + 18px);font-size:7px;padding:7px 10px;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.touch-device .prompt{bottom:calc(clamp(58px,16vw,78px) + 18px);font-size:7px;padding:7px 10px;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.touch-device .micro-objective{left:6px;top:38px;min-width:0;max-width:min(210px,55vw);padding:6px 7px;font-size:5px;line-height:1.6}
 body.touch-device .micro-intro-card{max-width:90vw;padding:10px;font-size:6px}
 body.touch-device .name-input{font-size:16px}
@@ -261,7 +261,7 @@ body.touch-device #menu .world-map{height:clamp(300px,58vh,690px)!important}
 body.touch-device #menu .map-node{width:104px;min-height:58px;font-size:6px}
 body.touch-device #startGate .start-modal{max-height:calc(100dvh - 16px);padding:18px 14px}
 body.touch-device #startGate .start-actions{max-width:100%}
-@media (max-width:520px){body.touch-device .hud{font-size:5px}body.touch-device .hud b{font-size:6px}body.touch-device .touch-btn{font-size:7px}}
+@media (max-width:520px){body.touch-device .hud{font-size:5px}body.touch-device .hud b{font-size:6px}}
 @media (max-height:520px){body.touch-device #startGate .start-modal{padding:10px 14px}body.touch-device #startGate .retro-logo{transform:skew(-3deg) scale(.55);margin:0 auto 2px}body.touch-device #startGate .start-sub{font-size:7px}body.touch-device #startGate .start-text{font-size:7px;margin:8px auto 6px}body.touch-device #startGate .start-actions{margin:8px auto 6px;gap:7px}body.touch-device #startGate .start-actions .pixel-btn{font-size:8px;padding:10px}body.touch-device #startGate .start-note{font-size:6px;margin-top:4px}body.touch-device #startGate .start-msg{font-size:6px}}
 .rotate-gate{display:none;position:fixed;inset:0;z-index:70;background:rgba(4,10,20,.97);align-items:center;justify-content:center;padding:24px;text-align:center}
 .rotate-gate.open{display:flex}
